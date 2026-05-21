@@ -1,0 +1,45 @@
+.file-upload { padding: 14px; }
+
+.dropzone {
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+.dropzone:hover, .dropzone.active {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.04);
+  box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.05);
+}
+.dropzone-content { pointer-events: none; }
+.drop-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.drop-text { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.drop-hint { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+.upload-list {
+  margin-top: 10px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.upload-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.02);
+  flex-wrap: wrap;
+}
+.upload-name {
+  flex: 1; font-size: 12px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.upload-progress-bar {
+  width: 100%; height: 3px;
+  background: var(--bg-tertiary);
+  border-radius: 2px; overflow: hidden;
+}
+.upload-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  border-radius: 2px;
+  transition: width 200ms ease;
+}

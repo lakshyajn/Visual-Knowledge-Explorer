@@ -1,0 +1,44 @@
+.graph-canvas {
+  flex: 1; position: relative;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.graph-search-bar {
+  position: absolute; top: 16px; left: 16px; right: 16px;
+  z-index: 10;
+  display: flex; align-items: center; gap: 12px;
+}
+.graph-search-input {
+  max-width: 280px;
+  padding: 8px 14px;
+  font-size: 12px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+}
+.graph-stats {
+  display: flex; gap: 6px;
+  font-size: 11px; color: var(--text-muted);
+  padding: 6px 12px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.graph-loading, .graph-empty {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px; z-index: 5;
+}
+.graph-loading span {
+  font-size: 13px; color: var(--text-secondary);
+}
+.graph-empty h3 {
+  font-family: var(--font-heading);
+  font-size: 18px; color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+.graph-empty p { font-size: 13px; color: var(--text-muted); }
+.empty-graph-icon { font-size: 48px; }

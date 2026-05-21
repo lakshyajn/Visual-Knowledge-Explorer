@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+/* ── CSS Design Tokens ──────────────────────────────────────────────────── */
+:root {
+  --bg-primary: #06060e;
+  --bg-secondary: #0d0d18;
+  --bg-tertiary: #141422;
+  --bg-glass: rgba(14, 14, 26, 0.75);
+  --bg-glass-hover: rgba(20, 20, 38, 0.85);
+  --bg-input: rgba(10, 10, 20, 0.9);
+
+  --neon-cyan: #00f0ff;
+  --neon-magenta: #ff00aa;
+  --neon-purple: #a855f7;
+  --neon-green: #00ff88;
+  --neon-orange: #ff6b2b;
+  --neon-yellow: #ffe14d;
+
+  --text-primary: #e0e0ec;
+  --text-secondary: #9898b0;
+  --text-muted: #55556a;
+  --text-inverse: #06060e;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-glow: rgba(0, 240, 255, 0.25);
+
+  --glow-cyan: 0 0 15px rgba(0, 240, 255, 0.25), 0 0 40px rgba(0, 240, 255, 0.08);
+  --glow-magenta: 0 0 15px rgba(255, 0, 170, 0.25), 0 0 40px rgba(255, 0, 170, 0.08);
+  --glow-purple: 0 0 15px rgba(168, 85, 247, 0.25);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Orbitron', 'Inter', sans-serif;
+
+  --sidebar-width: 280px;
+  --chat-width: 400px;
+}
+
+/* ── Reset & Base ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%; width: 100%;
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* ── Background Grid Pattern ───────────────────────────────────────────── */
+.cyber-grid-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Glassmorphism Panel ────────────────────────────────────────────────── */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+/* ── Neon Button ────────────────────────────────────────────────────────── */
+.btn-neon {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 22px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  color: var(--neon-cyan); background: transparent;
+  border: 1px solid var(--neon-cyan);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.btn-neon:hover {
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: var(--glow-cyan);
+  transform: translateY(-1px);
+}
+.btn-neon:active { transform: translateY(0); }
+
+.btn-neon.primary {
+  background: var(--neon-cyan); color: var(--text-inverse);
+}
+.btn-neon.primary:hover {
+  background: #33f4ff;
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-neon.danger {
+  color: var(--neon-magenta); border-color: var(--neon-magenta);
+}
+.btn-neon.danger:hover {
+  background: rgba(255, 0, 170, 0.1);
+  box-shadow: var(--glow-magenta);
+}
+
+/* ── Input ──────────────────────────────────────────────────────────────── */
+.cyber-input {
+  width: 100%; padding: 12px 16px;
+  font-family: var(--font-body); font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: all var(--transition-normal);
+}
+.cyber-input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.12), var(--glow-cyan);
+}
+.cyber-input::placeholder { color: var(--text-muted); }
+
+/* ── Badges ─────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.badge.processing {
+  background: rgba(0, 240, 255, 0.12); color: var(--neon-cyan);
+  animation: pulse-badge 2s ease-in-out infinite;
+}
+.badge.ready { background: rgba(0, 255, 136, 0.12); color: var(--neon-green); }
+.badge.failed { background: rgba(255, 0, 170, 0.12); color: var(--neon-magenta); }
+
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ── Scanline overlay ──────────────────────────────────────────────────── */
+.scanline-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px, rgba(0, 240, 255, 0.015) 2px, rgba(0, 240, 255, 0.015) 4px
+  );
+  animation: scanline-scroll 8s linear infinite;
+}
+@keyframes scanline-scroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(4px); }
+}
+
+/* ── Keyframe Animations ───────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: var(--glow-cyan); }
+  50% { box-shadow: 0 0 25px rgba(0, 240, 255, 0.4), 0 0 60px rgba(0, 240, 255, 0.15); }
+}
+
+/* ── Utility ────────────────────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

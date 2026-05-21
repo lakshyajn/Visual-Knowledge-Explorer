@@ -1,0 +1,9 @@
+.dashboard {
+  display: flex; height: 100vh; width: 100%;
+  position: relative; overflow: hidden;
+}
+.dashboard-main {
+  flex: 1; position: relative;
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
